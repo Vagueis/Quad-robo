@@ -1,0 +1,3 @@
+knee_to_toe=6cm
+leg=5cm
+2cm from ground
