@@ -2,6 +2,8 @@
 #include <math.h>
 
 #define delay_time 100
+#define LEFT -1
+#define RIGHT 1
 //#define dist_from_ground 0.5
 
 int pinLeg[4][2]={5,16,
@@ -41,7 +43,8 @@ void standby() {
 }
 
 void loop() {
-  walk();
+  //walk();
+  rotate(LEFT);
 }
 
 void moveServo(float target_angle[4][2]){
@@ -96,4 +99,34 @@ void walk(){
   moveServo(angles);
   delay(3*delay_time);
 
+}
+
+void rotate(int dir){
+  angles[2][1]+=-dir*20;
+  angles[1][1]+=20;
+  moveServo(angles);
+  angles[2][0]+=-dir*20;
+  angles[1][0]-=dir*20;
+  moveServo(angles);
+  angles[2][1]-=20;
+  angles[1][1]-=20;
+  moveServo(angles);
+  angles[2][0]-=-dir*20;
+  angles[1][0]+=dir*20;
+  moveServo(angles);
+  delay(3*delay_time);
+
+  angles[0][1]-=20;
+  angles[3][1]-=20;
+  moveServo(angles);
+  angles[0][0]-=dir*20;
+  angles[3][0]+=-dir*20;
+  moveServo(angles);
+  angles[0][1]+=20;
+  angles[3][1]+=20;
+  moveServo(angles);
+  angles[0][0]+=dir*20;
+  angles[3][0]-=-dir*20;
+  moveServo(angles);
+  delay(3*delay_time);
 }
