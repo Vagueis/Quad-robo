@@ -1,7 +1,7 @@
 #include <Servo.h>
 #include <math.h>
 
-#define delay_time 50
+#define delay_time 100
 //#define dist_from_ground 0.5
 
 int pinLeg[4][2]={5,16,
@@ -41,7 +41,7 @@ void standby() {
 }
 
 void loop() {
-  rotate();
+  walk();
 }
 
 void moveServo(float target_angle[4][2]){
@@ -67,16 +67,44 @@ void spread(){
   moveServo(angles);
 }
 
-void rotate(){
-  for(int i=0;i<4;i++){
-    angles[i][1]+=45;
-    moveServo(angles);
-    angles[i][0]-=45;
-    moveServo(angles);
-    angles[i][0]+=45;
-    moveServo(angles);
-    angles[i][1]-=45;
-    moveServo(angles);
-    delay(3*delay_time);
-  }
+void walk(){
+  angles[2][1]+=45;
+  moveServo(angles);
+  angles[2][0]+=45;
+  moveServo(angles);
+  angles[2][1]-=45;
+  moveServo(angles);
+  angles[2][0]-=45;
+  moveServo(angles);
+  delay(3*delay_time);
+
+  angles[0][1]-=45;
+  moveServo(angles);
+  angles[0][0]-=45;
+  moveServo(angles);
+  angles[0][1]+=45;
+  moveServo(angles);
+  angles[0][0]+=45;
+  moveServo(angles);
+  delay(3*delay_time);
+
+  angles[1][1]+=45;
+  moveServo(angles);
+  angles[1][0]-=45;
+  moveServo(angles);
+  angles[1][1]-=45;
+  moveServo(angles);
+  angles[1][0]+=45;
+  moveServo(angles);
+  delay(3*delay_time);
+  
+  angles[3][1]-=45;
+  moveServo(angles);
+  angles[3][0]+=45;
+  moveServo(angles);
+  angles[3][1]+=45;
+  moveServo(angles);
+  angles[3][0]-=45;
+  moveServo(angles);
+  delay(3*delay_time);
 }
