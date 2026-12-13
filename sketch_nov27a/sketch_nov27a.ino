@@ -69,42 +69,31 @@ void spread(){
 
 void walk(){
   angles[2][1]+=45;
+  angles[1][1]+=45;
   moveServo(angles);
   angles[2][0]+=45;
+  angles[1][0]-=45;
   moveServo(angles);
   angles[2][1]-=45;
+  angles[1][1]-=45;
   moveServo(angles);
   angles[2][0]-=45;
+  angles[1][0]+=45;
   moveServo(angles);
   delay(3*delay_time);
 
   angles[0][1]-=45;
-  moveServo(angles);
-  angles[0][0]-=45;
-  moveServo(angles);
-  angles[0][1]+=45;
-  moveServo(angles);
-  angles[0][0]+=45;
-  moveServo(angles);
-  delay(3*delay_time);
-
-  angles[1][1]+=45;
-  moveServo(angles);
-  angles[1][0]-=45;
-  moveServo(angles);
-  angles[1][1]-=45;
-  moveServo(angles);
-  angles[1][0]+=45;
-  moveServo(angles);
-  delay(3*delay_time);
-  
   angles[3][1]-=45;
   moveServo(angles);
+  angles[0][0]-=45;
   angles[3][0]+=45;
   moveServo(angles);
+  angles[0][1]+=45;
   angles[3][1]+=45;
   moveServo(angles);
+  angles[0][0]+=45;
   angles[3][0]-=45;
   moveServo(angles);
   delay(3*delay_time);
+
 }
